@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile - NavigiFood</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <i class="fas fa-utensil-spoon"></i>
+                    <i class="fas fa-utensil-fork"></i>
+                </span>
+                <span class="logo-text">Navigi<span>Food</span></span>
+            </a>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="browse-food.html" class="nav-link">Browse Food</a></li>
+                <li><a href="donors.html" class="nav-link">Donors</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li>
+                    <a href="join.html" class="btn btn-primary btn-small">Get Started</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Profile Header -->
+    <header class="profile-header">
+        <div class="container text-center">
+            <div class="profile-avatar" id="profile-avatar-initial">
+                U
+            </div>
+            <h1 id="profile-name">User Name</h1>
+            <p id="profile-email" class="text-gray">user@example.com</p>
+            <span id="profile-role" class="badge badge-restaurant">Role</span>
+        </div>
+    </header>
+
+    <!-- Profile Content -->
+    <section class="section">
+        <div class="container">
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div class="profile-info-card">
+                    <h3><i class="fas fa-user-edit text-primary"></i> Account Details</h3>
+                    <div style="margin-top: 20px;">
+                        <p><strong>Member Since:</strong> Feb 2026</p>
+                        <p><strong>Total Impact:</strong> 12 Meals Saved</p>
+                        <p><strong>Carbon Offset:</strong> 5.4kg CO2</p>
+                    </div>
+                    <button class="btn btn-outline w-100 mt-20">Edit Profile</button>
+                </div>
+
+                <div class="profile-info-card">
+                    <h3><i class="fas fa-history text-primary"></i> Recent Activity</h3>
+                    <div style="margin-top: 20px;">
+                        <ul class="footer-links" style="color: var(--text-main);">
+                            <li
+                                style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 10px;">
+                                Reserved "Couscous Royal" - Today
+                            </li>
+                            <li
+                                style="border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 10px;">
+                                Contacted "Maison Amoud" - Yesterday
+                            </li>
+                            <li>
+                                Joined NavigiFood - 3 days ago
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="logo text-white mb-20 d-inline-block">
+                        <span class="logo-icon">
+                            <i class="fas fa-utensil-spoon"></i>
+                            <i class="fas fa-utensil-fork"></i>
+                        </span>
+                        <span class="logo-text">Navigi<span>Food</span></span>
+                    </a>
+                    <p class="text-light-gray">
+                        Fighting food waste one meal at a time. Connecting communities
+                        with quality surplus food.
+                    </p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="browse-food.html">Browse Food</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> help@navigifood.com</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 NavigiFood. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const session = JSON.parse(localStorage.getItem('navigi_session'));
+            if (!session) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = session.user;
+            document.getElementById('profile-name').textContent = user.name;
+            document.getElementById('profile-email').textContent = user.email;
+            document.getElementById('profile-role').textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+            document.getElementById('profile-avatar-initial').textContent = user.name.charAt(0).toUpperCase();
+
+            const roleBadge = document.getElementById('profile-role');
+            roleBadge.className = `badge badge-${user.role.toLowerCase()}`;
+        });
+    </script>
+</body>
+
+</html>
